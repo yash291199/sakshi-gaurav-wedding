@@ -253,11 +253,26 @@ function downloadICS(filename, eventKeys) {
   showToast("Calendar invite downloaded!");
 }
 
+function openGoogleCalendar(eventKey) {
+  const ev = EVENTS[eventKey];
+  if (!ev) return;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: ev.title,
+    dates: `${ev.start}/${ev.end}`,
+    ctz: "Asia/Kolkata",
+    details: ev.description,
+    location: ev.location,
+  });
+  const url = `https://calendar.google.com/calendar/render?${params.toString()}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
 document.querySelectorAll(".cal-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     const key = btn.getAttribute("data-event");
     if (EVENTS[key]) {
-      downloadICS(`sakshi-gaurav-${key}.ics`, [key]);
+      openGoogleCalendar(key);
     }
   });
 });
